@@ -47,14 +47,14 @@ class TemplateTest extends SapphireTest
         $nonce = NonceGenerator::get();
         $requirements = CSPBackend::create();
         $requirements->customScriptWithAttributes('alert(1);', ['type' => 'module', 'data-test' => 'one'], 'module');
-        $requirements->customScriptWithAttributes('alert(2);', ['async' => true]);
+        $requirements->customScriptWithAttributes('alert(2);', ['async' => 'async']);
         $html = $requirements->includeInHTML('<head></head><body></body>');
 
         $expected = <<<HTML
         <head></head><body><script type="module" data-test="one" nonce="$nonce">//<![CDATA[
         alert(1);
         //]]></script>
-        <script type="application/javascript" async nonce="$nonce">//<![CDATA[
+        <script type="application/javascript" async="async" nonce="$nonce">//<![CDATA[
         alert(2);
         //]]></script>
         </body>
