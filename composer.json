@@ -16,8 +16,8 @@
         }
     ],
     "require": {
-        "php": "^8.1",
-        "silverstripe/framework": "^6",
+        "php": "^8.3",
+        "silverstripe/framework": "^6.2",
         "silverstripe/assets": "^3"
     },
     "require-dev": {
